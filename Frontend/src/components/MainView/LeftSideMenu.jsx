@@ -1,14 +1,21 @@
-import React, { useEffect, useRef, useState, useCallback } from "react";
+// frontend/src/components/MainView/LeftSideMenu.jsx
+
+import React from "react";
+// Zmieniamy NavLink na prostszy komponent Link
+import { Link } from "react-router-dom";
 
 const menuItems = [
-  { label: "O MNIE", number: "101" },
-  { label: "PROJEKTY", number: "102" },
-  { label: "KONTAKT", number: "103" },
-  { label: "HOROSKOP", number: "104" },
-  { label: "WRÓŻBY", number: "105" },
+  { label: "O MNIE", number: "101", path: "/" },
+  { label: "PROJEKTY", number: "102", path: "/projekty" },
+  { label: "KONTAKT", number: "103", path: "/kontakt" },
+  { label: "HOROSKOP", number: "104", path: "/horoskop" },
+  { label: "WRÓŻBY", number: "105", path: "/wrozby" },
 ];
 
 export default function LeftSideMenu() {
+  // Tutaj możesz przywrócić swoją logikę dźwięku, jeśli chcesz
+  // onMouseEnter={...}
+
   return (
     <div className="flex flex-col mt-[20px]">
       <div className="flex justify-center mb-[10px]">
@@ -16,15 +23,17 @@ export default function LeftSideMenu() {
       </div>
 
       {menuItems.map((item) => (
-        <div
+        <Link
           key={item.label}
-          className="flex justify-between hover:bg-[#fc0006] cursor-pointer menu-item"
+          to={item.path}
+          // Używamy teraz prostej, statycznej klasy bez funkcji
+          className="flex justify-between hover:bg-[#fc0006] cursor-pointer"
         >
           <div className="text-4xl text-white tracking-[5px]">{item.label}</div>
           <div className="text-4xl text-white tracking-[5px]">
             {item.number}
           </div>
-        </div>
+        </Link>
       ))}
     </div>
   );

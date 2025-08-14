@@ -11,6 +11,10 @@
   font-family: "Teletext";
 }
 
+body {
+  background-color: black;
+}
+
 .fullsize-screen {
   height: calc(100vh - 5rem - 2.5rem);
 }
