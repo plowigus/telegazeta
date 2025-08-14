@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Teletext";
+  src: url("../src/fonts/Ithaca-LVB75.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+* {
+  font-family: "Teletext";
+}
+
+.fullsize-screen {
+  height: calc(100vh - 5rem - 2.5rem);
+}
+
+.brick-background {
+  background-image: url("./assets/bg-brick.png");
+  background-repeat: repeat;
+}
+
+.border-bottom-line {
+  border-bottom: 10px solid black;
+  padding-bottom: 20px;
+}
+
+.line-black {
+  color: black;
+  border-top-width: 12px;
+}
+
+.vinyl-animation {
+  animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
